@@ -1,0 +1,22 @@
+{% load custom_tags %}
+
+<h2>Salom {{ request.user.username }}</h2>
+
+<h3>Group:</h3>
+<ul>
+    {% for group in request.user.groups.all %}
+        <li>{{ group.name }}</li>
+    {% empty %}
+        <li>Group yo‘q</li>
+    {% endfor %}
+</ul>
+
+<br>
+
+{% if request.user|has_group:"Managers" %}
+    <a href="{% url 'manager_panel' %}">Manager panel</a>
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'logout' %}">Chiqish</a>
